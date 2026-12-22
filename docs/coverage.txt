@@ -1,0 +1,52 @@
+Game PRG coverage ($C000-$FFFF, 16384 bytes)
+
+code (CDL)        9353
+code (traced)      183
+data              6570
+word tables        278
+unknown              0
+
+Unknown runs:
+
+Traced code (not in CDL):
+  $C7E7-$C7EE
+  $D50B-$D50B
+  $D78B-$D78B
+  $DA99-$DABB
+  $DB02-$DB21
+  $E151-$E153
+  $E36A-$E378
+  $E4D1-$E4D1
+  $E4D9-$E4DA
+  $EFD7-$EFEE
+  $F01F-$F02E
+  $F03F-$F04E
+
+Detected word tables (start, words, strong, weak, rts-adj, referenced):
+  $C1F5   3   3   0 0 True
+  $C474  12  12   0 0 True
+  $C6D7   3   3   0 0 True
+  $CA0D   9   9   0 0 True
+  $D379   4   4   0 0 True
+  $D3C5   4   4   0 0 True
+  $D501   5   4   1 0 True
+  $D520   4   4   0 0 True
+  $D56C   4   4   0 0 True
+  $D649   4   4   0 0 True
+  $D857   2   2   0 0 True
+  $D965   5   5   0 0 True
+  $E769   3   3   0 0 True
+  $E77E   4   4   0 0 True
+  $E862   3   3   0 0 True
+  $E909   4   4   0 0 True
+  $EA2F   3   3   0 0 True
+  $EA44   4   4   0 0 True
+  $EAD8   3   3   0 0 True
+  $EB08   4   4   0 0 True
+  $EFAA  16  13   3 0 True
+
+Immediate pairs #<label/#>label: 0
+
+Raw operands (outside RAM/registers/ROM):
+
+CDL anomalies (code flag on bytes that do not decode):

@@ -1,0 +1,910 @@
+P:0:CopyrightText
+P:33:Reset
+P:3D:Reset_loop
+P:48:Reset_loop2
+P:54:Reset_loop3
+P:77:CheckSignature
+P:86:ColdBoot
+P:89:ColdBoot_loop
+P:91:ColdBoot_loop2
+P:A0:WarmBoot
+P:B2:WarmBoot_loop
+P:C7:WarmBoot_skip
+P:EB:BootSignatureText:programmer credit, then $AA $55
+P:FA:Nmi
+P:138:Nmi_loop
+P:157:Nmi_skip
+P:162:Nmi_skip2
+P:167:Irq
+P:168:TitleInit
+P:16C:TitleInit_loop
+P:180:TitleInit_loop2
+P:1A3:TitleInit_loop3
+P:1D7:TitleInit_skip
+P:1D9:TitleInit_skip2
+P:1DE:TitleLoop:once per frame
+P:1E2:TitleLoop_loop
+P:1F5:TitleModes
+P:1FB:TitleScroll:the title moves in from below; Start or Select skips it
+P:208:TitleScroll_skip
+P:21C:TitleScroll_skip2
+P:21F:DrawTitle:logo and texts
+P:22D:DrawTitle_loop
+P:23E:DrawTitle_loop2
+P:260:DrawTitle_loop3
+P:271:DrawTitle_loop4
+P:27E:DrawTitle_skip
+P:284:LoadTitleAttributes
+P:293:LoadTitleAttributes_loop
+P:29F:LogoTiles
+P:329:TitleTexts:6 strings: name table address, tiles, $FF
+P:395:TitlePalette
+P:3A5:TitleAttributes:from $23C8
+P:3BD:TitleMenu:Select moves the cursor, Start begins the game; attract mode after 512 frames
+P:3C5:TitleMenu_loop
+P:3DC:TitleMenu_skip
+P:3F8:TitleMenu_skip2
+P:41B:TitleMenu_skip3
+P:42F:TitleMenu_skip4
+P:43A:TitleMenu_skip5
+P:443:TitleMenu_skip6
+P:44D:MenuCursorQueue:vramQueue: cursor at 1 PLAYER
+P:455:MenuCursorTiles:cursor for the first line, blank, cursor for the second one
+P:458:AttractMode
+P:465:AttractMode_skip
+P:474:AttractSteps
+P:48C:AttractInit
+P:490:AttractInit_loop
+P:4B9:AttractNextText:a new line every 48 frames
+P:4CC:AttractNextText_skip
+P:4CF:AttractWait
+P:4DA:AttractWait_skip
+P:4E5:UnusedStartTwoPlayers
+P:4EC:AttractShowText:line modeStep/2 to vramQueue, a ghost picture with every second line
+P:4FA:AttractShowText_loop
+P:509:AttractShowText_skip
+P:513:AttractShowText_loop2
+P:51E:ClearAttractScreen
+P:52C:ClearAttractScreen_loop
+P:53A:ClearAttractScreen_loop2
+P:54E:LoadAttractPalette
+P:55C:LoadAttractPalette_loop
+P:572:LoadAttractPalette_loop2
+P:574:LoadAttractPalette_loop3
+P:58D:LoadAttractPalette_loop4
+P:5B3:AttractPalette
+P:5D3:AttractTexts
+P:5E7:AttractText0:CHARACTER / NICKNAME
+P:5FF:AttractText1:$00 after the $FF: with a ghost picture
+P:60E:AttractText2
+P:619:AttractText3
+P:628:AttractText4
+P:632:AttractText5
+P:641:AttractText6
+P:64C:AttractText7
+P:65B:AttractText8
+P:666:AttractText9:points of the dots and the logo
+P:688:AttractGhosts:4 sprites (Y, tile, attribute, X) for each ghost
+P:6C8:AttractChase
+P:6D7:ChaseSteps
+P:6DD:ChaseInit
+P:6DF:ChaseInit_loop
+P:70D:ChaseInit_loop2
+P:716:ChaseInit_loop3
+P:728:ChaseLeft:the ghosts follow Pac-Man to the power pellet
+P:741:ChaseLeft_skip
+P:744:ChaseLeft_skip2
+P:74E:ChaseLeft_skip3
+P:750:ChaseLeft_loop
+P:78D:ChaseRight:Pac-Man eats the blue ghosts; the demo game starts after the fourth
+P:79B:ChaseRight_skip
+P:79D:ChaseRight_loop
+P:7A7:ChaseRight_skip2
+P:7D1:ChaseRight_skip3
+P:7D8:ChaseRight_skip4
+P:7DE:ChaseAddGhost
+P:7E2:ChaseAddGhost_loop
+P:7EF:ChaseAddGhost_skip
+P:812:ChaseMove
+P:821:ChaseCheckEaten
+P:826:ChaseCheckEaten_skip
+P:832:ChaseCheckEaten_loop
+P:83B:ChaseCheckEaten_skip2
+P:846:ChaseCheckEaten_skip3
+P:864:RotateGhosts:ghost 1 becomes the last one: the sprites flicker when more than 8 are on a line
+P:86E:RotateGhosts_loop
+P:8A0:RotateGhosts_loop2
+P:8C6:RotateGhosts_loop3
+P:8DD:RotateGhosts_loop4
+P:8EE:BlinkChasePellet
+P:8F5:BlinkChasePellet_skip
+P:901:BlinkChasePellet_loop
+P:90E:AttractPointsQueue:vramQueue: removes the points of the dots
+P:924:ChasePointSprites
+P:928:ChasePelletQueue:vramQueue: pellet off, pellet on
+P:92C:ChasePelletQueue1
+P:930:ChaseAnimate
+P:938:ChaseAnimate_skip
+P:951:ChaseAnimate_skip2
+P:959:ChaseAnimate_skip3
+P:966:ChaseAnimate_loop
+P:970:ChaseAnimate_skip4
+P:976:ChaseFrames:Pac-Man 8 frames, ghosts 2 frames; left, then right
+P:980:ChaseFramesRight
+P:98A:StartGame:new game, or the demo when demoMode is not 0
+P:991:StartGame_loop
+P:9B6:StartGame_skip
+P:9B9:StartGame_loop2
+P:9CD:StartGame_skip2
+P:9DD:GameLoop:once per frame
+P:9E1:GameLoop_loop
+P:9F6:GameLoop_skip
+P:9FE:GameLoop_skip2
+P:A0D:GameModes
+P:A1F:ModePlay
+P:A27:ModePlay_skip
+P:A41:ModePlay_skip2
+P:A58:ModePlay_loop
+P:A67:ModePlay_skip3
+P:A70:ModePlay_skip4
+P:A91:PauseText:PAUSE, then blanks
+P:A97:PauseTextOff
+P:A9D:ModeReady:shows PLAYER ONE / READY!, places the actors, waits for the music
+P:AA4:ModeReady_skip
+P:ABC:ModeReady_loop
+P:ACF:ModeReady_loop2
+P:B02:ModeReady_skip2
+P:B0A:ModeReady_skip3
+P:B1A:ModeReady_skip4
+P:B23:ModeReady_skip5
+P:B2E:ModeReady_skip6
+P:B4F:ModeReady_loop3
+P:B5F:ModeReady_skip7
+P:BB2:ModeReady_skip8
+P:BC3:ModeReady_loop4
+P:BCB:ModeReady_skip9
+P:BCF:ModeReady_skip10
+P:BD2:ReadyTiles
+P:BE4:ReadyAttrs
+P:BF6:ReadyTextPos:X, Y of each text
+P:BFC:ReadyTextLengths
+P:BFF:UnusedTextTiles:not used
+P:C07:LifeIconAddrs:name table addresses of the icons of the remaining lives
+P:C0F:ModeGhostEaten:40 frames: only the eyes of other ghosts move
+P:C23:ModeGhostEaten_loop
+P:C2D:ModeGhostEaten_skip
+P:C3C:ModeDeath
+P:C50:ModeDeath_loop
+P:C57:ModeDeath_skip
+P:C63:ModeDeath_skip2
+P:C76:ModeDeath_skip3
+P:C7F:ModeDeath_skip4
+P:C94:ContinueGame:next life, player change or back to the title
+P:CA4:ContinueGame_skip
+P:CB0:ContinueGame_loop
+P:CBF:BackToTitle
+P:CCA:SwapPlayers
+P:CCC:SwapPlayers_loop
+P:CE3:ContinueSame
+P:CE6:ModeLevelClear:the maze flashes, then an intermission or the next level
+P:CEC:ModeLevelClear_loop
+P:CFB:ModeLevelClear_skip
+P:D0B:ModeLevelClear_skip2
+P:D0D:ModeLevelClear_loop2
+P:D45:ModeLevelClear_skip3
+P:D4C:ModeLevelClear_skip4
+P:D50:ModeLevelClear_skip5
+P:D59:MazeFlashQueue:vramQueue strings stored backwards: colour of the maze
+P:D61:ModeGameOver:shows GAME OVER and, for two players, PLAYER ONE / TWO
+P:D68:ModeGameOver_skip
+P:D6C:ModeGameOver_loop
+P:D88:ModeGameOver_loop2
+P:D9B:ModeGameOver_loop3
+P:DD4:ModeGameOver_skip2
+P:DDC:ModeGameOver_skip3
+P:DEC:ModeGameOver_skip4
+P:DF3:ModeGameOver_loop4
+P:DFE:ModeGameOver_skip5
+P:E01:GameOverTiles
+P:E15:GameOverAttrs
+P:E29:GameOverTextPos:X, Y of each text
+P:E31:GameOverTextLengths
+P:E35:ModeLevelInit
+P:E39:ModeLevelInit_loop
+P:E4B:ModeLevelInit_loop2
+P:E53:ModeLevelInit_loop3
+P:E68:ModeLevelInit_loop4
+P:E93:ModeLevelInit_skip
+P:E99:ModeLevelInit_skip2
+P:EAD:ModeLevelInit_loop5
+P:EB4:ModeLevelInit_skip3
+P:EBE:ModeLevelInit_loop6
+P:EC5:ModeLevelInit_skip4
+P:EC8:ModeLevelInit_loop7
+P:EE5:ModeLevelInit_loop8
+P:F27:ModeLevelInit_loop9
+P:F38:ModeLevelInit_skip5
+P:F42:ModeLevelInit_loop10
+P:F4E:ModeLevelInit_skip6
+P:F5C:ModeLevelInit_loop11
+P:F6C:ModeLevelInit_skip7
+P:F6E:ModeLevelInit_loop12
+P:F7A:ModeLevelInit_skip8
+P:FBE:ModeLevelInit_loop13
+P:FCC:ModeLevelInit_loop14
+P:FD9:ModeLevelInit_loop15
+P:FE5:ModeLevelInit_skip9
+P:FFA:ClearSidePanel
+P:1004:ClearSidePanel_skip
+P:100E:ClearSidePanel_loop
+P:1021:ClearSidePanel_loop2
+P:1042:InitialSprites:metasprites, then attributes of the 6 objects
+P:104E:ScoreAddrs1:copied to scoreTextAddr: player 1
+P:1057:ScoreAddrs2:player 2
+P:1060:GamePalette
+P:1080:LoadMazeAttributes:both name tables
+P:108F:LoadMazeAttributes_loop
+P:1091:LoadMazeAttributes_loop2
+P:10A0:LoadMazeAttributes_skip
+P:10AF:MazeAttributes
+P:10EF:UpdateTimers
+P:1107:UpdateTimers_loop
+P:1117:UpdateTimers_skip
+P:1127:UpdateTimers_skip2
+P:1129:UpdateTimers_loop2
+P:1135:UpdateTimers_loop3
+P:1141:UpdateTimers_skip3
+P:116A:UpdateTimers_skip4
+P:116C:UpdateTimers_skip5
+P:1174:UpdateTimers_skip6
+P:1186:UpdateTimers_loop4
+P:1192:UpdateTimers_skip7
+P:1197:UpdateTimers_skip8
+P:11B2:UpdateTimers_skip9
+P:11CF:UpdateTimers_skip10
+P:11E4:UpdateTimers_skip11
+P:11EA:UpdateTimers_rts
+P:11EB:ReleaseGhost:the next ghost in the house starts to leave
+P:11ED:ReleaseGhost_loop
+P:11F6:ReleaseGhost_skip
+P:11FD:UnusedFruitSprites:not used, same as FruitSprites
+P:1205:FrightBlueQueue:vramQueue strings: colour of the blue ghosts
+P:120A:FrightWhiteQueue
+P:120F:CheckCollisions:distance X + Y below 5 pixels
+P:1214:CheckCollisions_skip
+P:1222:CheckCollisions_loop
+P:1237:CheckCollisions_skip2
+P:1239:CheckCollisions_skip3
+P:124E:CheckCollisions_skip4
+P:1250:CheckCollisions_skip5
+P:125A:CheckCollisions_skip6
+P:126A:CheckCollisions_skip7
+P:12A2:CheckCollisions_skip8
+P:12B3:CheckCollisions_skip9
+P:12B8:CheckCollisions_skip10
+P:12D7:GhostPointSprites:200, 400, 800, 1600
+P:12DB:FruitPointSprites:by fruitType
+P:12E3:GhostThousands
+P:12E7:GhostHundreds
+P:12EB:FruitHundreds
+P:12F3:FruitThousands
+P:12FB:UpdatePacman
+P:1302:UpdatePacman_skip
+P:130A:UpdatePacman_loop
+P:1311:SetWantedDir
+P:132D:SetWantedDir_skip
+P:1334:SetWantedDir_skip2
+P:133D:KeepDirection
+P:1341:SetPacSpeed:slower on dots
+P:1349:SetPacSpeed_skip
+P:1360:SetPacSpeed_skip2
+P:1379:PacAccumulate:by pacDir: adds the speed to the fraction, gives the whole pixels
+P:1381:PacSpeedUp
+P:1385:PacSpeedLeft
+P:1387:PacSpeedNegative
+P:1394:PacSpeedNegative_skip
+P:139C:PacSpeedRight
+P:13A0:PacSpeedDown
+P:13A2:PacSpeedPositive
+P:13AF:PacMovePixel:repeated pixelsToMove times
+P:13B4:PacMovePixel_skip
+P:13C5:PacMoves
+P:13CD:PacMoveRight
+P:13D7:PacMoveDown
+P:13DD:PacMovePositive
+P:13FB:PacMoveLeft
+P:1405:PacMoveUp
+P:140D:PacMoveNegative
+P:142C:PacAfterMove:tunnel, corners
+P:143C:PacAfterMove_skip
+P:1440:PacAfterMove_skip2
+P:144E:PacAfterMove_skip3
+P:1456:PacAfterMove_skip4
+P:146A:PacAfterMove_skip5
+P:146D:PadDirections:bits 7-4 of the pad: right, left, down, up
+P:1471:DemoInput
+P:1482:DemoInput_skip
+P:148A:DemoMoves:frames, direction
+P:14C2:UpdateGhosts
+P:14D8:UpdateGhosts_loop
+P:14F2:UpdateGhost:X = ghost * 2, tmp4 = its bit, tmp0 = its ghostNeighbors, tmp2 = its position
+P:1501:GhostHandlers
+P:150B:GhostEaten:does nothing
+P:150C:GhostWalk
+P:1520:GhostAccumulate
+P:1528:GhostSpeedDown
+P:152C:GhostSpeedRight
+P:152E:GhostSpeedPositive
+P:153E:GhostSpeedUp
+P:1542:GhostSpeedLeft
+P:1544:GhostSpeedNegative
+P:1551:GhostSpeedNegative_skip
+P:1556:GhostMovePixel
+P:155B:GhostMovePixel_skip
+P:156C:GhostMoves
+P:1574:GhostMoveUp
+P:157A:GhostMoveDown
+P:157E:GhostMoveY
+P:1582:GhostMoveRight
+P:1588:GhostMoveLeft
+P:158C:GhostMoveX
+P:158E:GhostAfterMove:tunnel, then at a tile corner the choice of the direction
+P:15A3:GhostAfterMove_skip
+P:15AD:GhostAfterMove_skip2
+P:15B5:GhostAfterMove_skip3
+P:15B9:GhostAfterMove_skip4
+P:15BB:GhostAfterMove_skip5
+P:15D9:GhostAfterMove_skip6
+P:1606:GhostAfterMove_skip7
+P:1617:GhostAfterMove_skip8
+P:1632:ScatterTargets:X, Y: the corner of each ghost
+P:163A:GhostChase
+P:1649:ChaseTargets
+P:1651:ClydeTarget:near Pac-Man (32 pixels in X and Y) a random direction, else like Blinky
+P:165F:ClydeTarget_skip
+P:1671:ClydeTarget_skip2
+P:1675:RandomDirection:also for blue ghosts
+P:167D:RandomDirection_loop
+P:1685:RandomDirection_skip
+P:16A1:RandomDirection_skip2
+P:16A6:BlinkyTarget:Pac-Man
+P:16B0:PinkyTarget:24 pixels ahead of Pac-Man
+P:16C7:AheadOffsets:X, Y by pacDir
+P:16CF:InkyTarget:Pac-Man + (Pac-Man - Blinky)
+P:16E3:ChooseDirection:towards targetX, targetY: the longer axis first; never back
+P:1700:ChooseDirection_skip
+P:1708:ChooseDirection_loop
+P:170B:ChooseDirection_skip2
+P:1725:ChooseDirection_skip3
+P:173B:ChooseDirection_skip4
+P:1745:ChooseDirection_skip5
+P:174E:ChooseDirection_loop2
+P:1755:ChooseDirection_loop3
+P:176E:ChooseDirection_loop4
+P:1781:ChooseDirection_loop5
+P:178C:SetGhostSpeed:tunnel, blue, normal, eyes (2 pixels per frame)
+P:17A6:SetGhostSpeed_skip
+P:17AF:SetGhostSpeed_skip2
+P:17C1:SetGhostSpeed_skip3
+P:17CA:SetGhostSpeed_skip4
+P:17D3:SetGhostSpeed_skip5
+P:17DC:DirectionChoices:first and second choice; bit 2 = target is left, bit 1 = above, bit 0 = Y distance larger
+P:17EC:PassableTiles:openTile, openClass: roaming ghost, eyes (door and one-way tiles)
+P:17F0:GhostLeaveHouse:to the middle, then up through the door
+P:1807:GhostLeaveHouse_skip
+P:1809:GhostLeaveHouse_skip2
+P:181D:GhostLeaveHouse_skip3
+P:1837:GhostLeaveHouse_skip4
+P:1840:GhostInHouse:up and down
+P:1857:HouseMoves
+P:185B:HouseMoveUp
+P:185D:HouseMoveDown
+P:1876:HouseMoveDown_skip
+P:187C:HouseMoveDown_skip2
+P:187E:HouseMoveDown_rts
+P:187F:UpdateEyes:during the pause after a ghost was eaten
+P:1895:UpdateEyes_loop
+P:18AF:UpdateEyesGhost
+P:18BE:EyesHandlers
+P:18C8:EyesNothing
+P:18C9:PlayBackgroundSound:eyes, blue ghosts or the siren (faster with fewer dots)
+P:18CD:PlayBackgroundSound_loop
+P:18D7:PlayBackgroundSound_skip
+P:18E5:PlayBackgroundSound_skip2
+P:18F3:PlayBackgroundSound_skip3
+P:18F9:AnimatePacman
+P:1919:AnimatePacman_skip
+P:191D:AnimatePacman_skip2
+P:1927:AnimatePacman_skip3
+P:192E:AnimatePacman_skip4
+P:1931:PacMouthFrames
+P:1937:AnimateGhosts
+P:1946:AnimateGhosts_skip
+P:194A:AnimateGhosts_loop
+P:1955:AnimateNothing
+P:1956:AnimateGhost
+P:1965:GhostAnimations
+P:196F:GhostLookFrame
+P:1975:GhostLookFrame_loop
+P:197E:AddWalkFrame
+P:1983:SetGhostSprite
+P:198C:GhostBodyFrame
+P:1998:GhostEyesFrame
+P:199E:GhostEyesFrame_loop
+P:19A7:GhostEyesFrame_skip
+P:19AB:DrawActors:copies positions and sprites; a ghost over Pac-Man changes places with him to be in front
+P:19AD:DrawActors_loop
+P:19C5:DrawActors_loop2
+P:19DC:DrawActors_skip
+P:19DE:DrawActors_skip2
+P:19F5:DrawActors_skip3
+P:19F7:DrawActors_skip4
+P:1A46:DrawActors_skip5
+P:1A56:DrawActors_skip6
+P:1A5C:DrawObjects:objPos, objSprite, objAttr -> oamBuffer, 4 sprites each
+P:1A70:DrawObjects_loop
+P:1A75:DrawObjects_loop2
+P:1A7F:DrawObjects_skip
+P:1A83:DrawObjects_skip2
+P:1ABC:DrawObjects_skip3
+P:1ADF:DrawObjects_skip4
+P:1B02:DrawObjects_skip5
+P:1B22:DrawObjects_skip6
+P:1B2C:DrawObjects_skip7
+P:1B30:DrawObjects_skip8
+P:1B46:DrawObjects_skip9
+P:1B58:DrawObjects_rts
+P:1B59:MetaTiles:tiles of metasprites $00-$3F: upper left, upper right, lower left, lower right
+P:1C59:MetaTiles40:metasprites $40-$4C
+P:1C8D:MetaAttrs:flip bits of metasprites $00-$3F
+P:1D8D:MetaAttrs40
+P:1DC1:MetaOffsets:Y, X of the 4 sprites
+P:1DC9:BlinkPowerPellets
+P:1DD0:BlinkPowerPellets_skip
+P:1DD1:BlinkPowerPellets_loop
+P:1DDF:BlinkPowerPellets_skip2
+P:1DE1:BlinkPowerPellets_skip3
+P:1DE9:UpdateVram:called by NMI: score texts, power pellets, vramQueue
+P:1DF0:UpdateVram_skip
+P:1E08:UpdateVram_loop
+P:1E35:UpdateVram_loop2
+P:1E4A:UpdateVram_skip2
+P:1E67:UpdateVram_loop3
+P:1E74:UpdateVram_skip3
+P:1E76:UpdateVram_loop4
+P:1E7E:UpdateVram_skip4
+P:1E8A:UpdateVram_loop5
+P:1EAA:UpdateVram_loop6
+P:1EBC:UpdateVram_loop7
+P:1ECB:UpdateVram_skip5
+P:1ECF:PowerPelletAddrs:upper right, upper left, lower right, lower left; then for player 2
+P:1EDF:EatDot
+P:1EF7:EatDot_skip
+P:1F0F:EatDot_skip2
+P:1F18:EatDot_skip3
+P:1F1E:EatDot_skip4
+P:1F31:EatDot_loop
+P:1F42:EatDot_skip5
+P:1F74:EatDot_skip6
+P:1F7E:EatDot_skip7
+P:1F99:EatDot_skip8
+P:1FA6:DotEffects:replacement tile, points / 10: dot on a one-way tile, dot, power pellet
+P:1FAA:DotEffectPower
+P:1FAC:UnusedReleaseGhost
+P:1FAE:UnusedReleaseGhost_loop
+P:1FB7:UnusedReleaseGhost_skip
+P:1FBE:FruitSprites
+P:1FC6:StartFright:power pellet: blue ghosts turn round
+P:1FD0:StartFright_skip
+P:1FD8:StartFright_loop
+P:1FE5:StartFright_loop2
+P:1FF3:StartFright_loop3
+P:2003:ReverseGhosts
+P:201F:ReverseGhosts_loop
+P:2042:ReverseGhosts_skip
+P:2046:ReverseGhosts_skip2
+P:205B:FrightStartQueue
+P:2060:AddScore:scoreAdd to score, extra life, hi-score
+P:2065:AddScore_skip
+P:206C:AddScore_loop
+P:207F:AddScore_skip2
+P:208C:AddScore_loop2
+P:209F:AddScore_loop3
+P:20A5:AddScore_skip3
+P:20C9:AddScore_loop4
+P:20DA:AddScore_skip4
+P:20E2:AddScore_skip5
+P:20E6:QueueLifeIcon
+P:20FE:QueueLifeTiles
+P:2110:CheckHiScore
+P:2112:CheckHiScore_loop
+P:211D:CheckHiScore_skip
+P:2121:CheckHiScore_skip2
+P:2123:CheckHiScore_loop2
+P:2130:CheckHiScore_loop3
+P:213A:LifeIconQueue:vramQueue: address of the last icon + 2 * lives
+P:2144:HighNibbleToTile:unused entry: upper 4 bits
+P:2148:DigitToTile
+P:2151:DigitToTile_skip
+P:2154:QueryTiles:fills tileQuery for the next NMI
+P:216D:QueryTiles_loop
+P:21DD:PixelToNameTable:tmp2 = X, Y in pixels -> name table address (lo, hi)
+P:2214:PixelToNameTable_skip
+P:221C:ReadTiles:called by NMI
+P:2223:ReadTiles_loop
+P:2240:AddrAdd
+P:224E:AddrSub
+P:225C:DrawMaze
+P:226E:DrawMaze_skip
+P:227C:DrawMaze_loop
+P:228D:DrawMaze_loop2
+P:229D:DrawMaze_loop3
+P:22AB:DrawMaze_skip2
+P:22D3:DrawMaze_loop4
+P:22E5:DrawMaze_loop5
+P:22FC:TunnelTiles:right edge of the tunnel, from below
+P:22FF:ClearScreens
+P:2310:ClearScreens_loop
+P:231E:ClearScreens_loop2
+P:2335:ClearScreens_skip
+P:2349:ClearScreens_skip2
+P:235A:ClearScreens_loop3
+P:235D:ClearScreens_loop4
+P:236A:ClearScreens_skip3
+P:2379:DrawScores:right panel
+P:2393:DrawTitleScores:one line at the top
+P:23A5:DrawScoreLines
+P:23B0:DrawScoreLines_skip
+P:23B4:DrawNextScore
+P:23E9:DrawNextScore_skip
+P:23ED:DrawNextScore_rts
+P:23EE:DrawNumber:tmp2 = digits, leading zeros blank
+P:23F0:DrawNumber_loop
+P:2400:DrawNumber_loop2
+P:2402:DrawNumber_skip
+P:240B:DrawNumber_skip2
+P:2419:ScorePointers:zero page addresses: panel of player 1, of player 2, title
+P:241F:ScorePointers2
+P:2425:ScorePointersTitle
+P:242B:GetOpenDirs:openDirs = directions a ghost can go, without the way back
+P:2436:GetOpenDirs_loop
+P:2444:GetOpenDirs_skip
+P:2448:GetOpenDirs_skip2
+P:245E:GetOpenDirs_loop2
+P:2460:GetOpenDirs_loop3
+P:2472:GetOpenDirs_skip3
+P:247C:DrawPanelTexts:HI-SCORE, 1UP, 2UP in both name tables
+P:247E:DrawPanelTexts_loop
+P:2480:DrawPanelTexts_loop2
+P:2489:DrawPanelTexts_skip
+P:2499:DrawPanelTexts_loop3
+P:24AE:DrawPanelTexts_skip2
+P:24B6:PanelTexts:address, length, tiles
+P:24C7:PanelText2UP
+P:24CD:DrawLives
+P:24D2:DrawLives_skip
+P:24DB:DrawLives_skip2
+P:24F6:DrawLives_loop
+P:24FB:DrawLives_skip3
+P:2506:DrawLives_skip4
+P:2514:DrawIcon:2x2 tiles Y..Y+3 at tmp0
+P:253B:DrawFruitRow:fruits of the last levels
+P:2560:DrawFruitRow_skip
+P:2567:DrawFruitRow_skip2
+P:2569:DrawFruitRow_skip3
+P:257E:DrawFruitRow_skip4
+P:2582:DrawFruitRow_loop
+P:258D:DrawFruitRow_skip5
+P:25AB:DrawFruitRow_loop2
+P:25B3:DrawFruitRow_skip6
+P:25D5:DrawFruitRow_skip7
+P:25E1:DrawFruitRow_loop3
+P:25E5:DrawFruitRow_loop4
+P:25FF:DrawFruitRow_skip8
+P:2611:DrawFruitRow_skip9
+P:2619:LevelFruits:fruit by level
+P:262D:FruitAttrCells:for each place of the row: attribute byte, 3 - position of its 2 bits
+P:263D:FruitPalettes:background palette by fruit
+P:2645:FruitColors:colour of the fruit sprite by level
+P:2655:ModeIntermissionInit
+P:265C:ModeIntermissionInit_loop
+P:26A0:ModeIntermissionInit_loop2
+P:26C4:ClearNameTable
+P:26CE:ClearNameTable_skip
+P:26DD:ClearNameTable_loop
+P:26EB:ClearNameTable_loop2
+P:26FA:ClearNameTable_skip2
+P:2706:ClearNameTable_skip3
+P:2711:ClearNameTable_loop3
+P:2720:ClearNameTable_skip4
+P:272A:ClearNameTable_skip5
+P:273B:IntermissionPalette:sprite palettes
+P:274B:ModeIntermission
+P:275A:IntermissionStep
+P:2769:Intermissions
+P:276F:Scene1:Blinky hunts Pac-Man, a giant Pac-Man hunts him back
+P:277E:Scene1Steps
+P:2786:Scene1Start
+P:278E:Scene1Start_skip
+P:27AF:Scene1Chase
+P:27B5:Scene1Chase_skip
+P:27DA:Scene1Return
+P:27EA:Scene1Return_skip
+P:2846:Scene1End
+P:284C:Scene1End_skip
+P:2853:Scene2:Blinky tears his coat on a nail
+P:2862:Scene2Steps
+P:2868:Scene2Start
+P:2870:Scene2Start_skip
+P:2891:Scene2Nail
+P:28BB:Scene2Nail_skip
+P:28C0:Scene2Nail_skip2
+P:28CB:Scene2Look
+P:28E1:Scene2Look_skip
+P:28E6:Scene2LookDone
+P:28F0:Scene2LookDone_skip
+P:28FA:Scene3:Blinky with the mended coat, then without it
+P:2909:Scene3Steps
+P:2911:Scene3Start
+P:2919:Scene3Start_skip
+P:293A:Scene3Chase
+P:2940:Scene3Chase_skip
+P:2965:Scene3Return
+P:2975:Scene3Return_skip
+P:2996:Scene3End
+P:299C:Scene3End_skip
+P:29A0:EndIntermission
+P:29A5:MoveObjects:adds the speeds in $1A-$2D (hi, lo) to the positions of 5 objects; at the edge they disappear
+P:29B7:MoveObjects_loop
+P:29D0:MoveObjects_loop2
+P:29DA:MoveObjects_skip
+P:29E6:MoveObjects_skip2
+P:29EE:MoveObjects_loop3
+P:29FC:MoveObjects_skip3
+P:2A00:MoveObjects_skip4
+P:2A20:AnimateScene
+P:2A2F:SceneAnimations
+P:2A35:AnimateScene1
+P:2A44:Scene1Animations
+P:2A4C:AnimPacLeft
+P:2A5A:PacLeftFrames
+P:2A62:AnimChaseLeft
+P:2A72:AnimChaseLeft_skip
+P:2A74:AnimChaseLeft_skip2
+P:2A79:AnimBlueGhost
+P:2A80:AnimBlueGhost_skip
+P:2A8A:AnimBlueGhost_skip2
+P:2A8C:AnimBlueGhost_skip3
+P:2A90:AnimGiantPacman
+P:2AB5:GiantPacFrames:offsets into GiantPacSprites
+P:2ABD:GiantPacSprites:4 metasprites each: mouth closed, half open, open
+P:2AC9:AnimateScene2
+P:2AD8:Scene2Animations
+P:2ADE:AnimNail:the coat stretches with the position of Blinky
+P:2AEA:SetCoatSprite
+P:2AEE:AnimNail2
+P:2AF3:AnimNail2_skip
+P:2AF9:AnimateScene3
+P:2B08:Scene3Animations
+P:2B10:AnimMendedGhost
+P:2B19:AnimMendedGhost_skip
+P:2B23:AnimMendedGhost_skip2
+P:2B25:AnimMendedGhost_skip3
+P:2B2B:AnimNakedGhost
+P:2B32:AnimNakedGhost_skip
+P:2B3C:AnimNakedGhost_skip2
+P:2B3E:AnimNakedGhost_skip3
+P:2B42:LevelSettings:for each level: speed set, blue time, elroyDots set, releaseDots set, fruit, releaseTime
+P:2BCC:SpeedSets:5 sets of 11 speeds, copied to pacFrightSpeed ... ghostTunnelSpeed
+P:2C3A:PhaseTimeSets:4 sets for speed sets 0-3; speed set 4 reads ElroyDotSets instead (see README)
+P:2C5A:ElroyDotSets
+P:2C68:ReleaseDotSets:the last one is used after a lost life
+P:2C74:ReleaseDotsAfterDeath
+P:2C78:MazeData:27 rows of 22 tiles; bits 7-6 = repeats - 1, bits 5-0 = tile
+P:2E18:SoundInit
+P:2E40:SoundStopAll
+P:2E44:SoundStopAll_loop
+P:2E4F:SoundStopAll_loop2
+P:2E5C:SoundUpdate:called by NMI
+P:2E6E:SoundUpdate_loop
+P:2E83:SoundUpdate_skip
+P:2EA0:SoundUpdate_loop2
+P:2EAE:SoundUpdate_skip2
+P:2EBF:SoundTrack:loop over the 16 sounds
+P:2EC8:SoundTrack_skip
+P:2F1F:SoundTrack_skip2
+P:2F2E:SoundNext:next byte of the sound: command, rest or note
+P:2F50:SoundNext_loop
+P:2F57:SoundNext_skip
+P:2F77:SoundNext_skip2
+P:2F84:SoundNextTrack
+P:2F98:SoundNextTrack_rts
+P:2F99:SoundCommand
+P:2FAA:SoundCommands
+P:2FCA:CmdEnd
+P:2FD7:CmdDuty
+P:2FEF:CmdEnvelope
+P:3007:CmdVolume
+P:301F:CmdSweep
+P:302F:CmdLength
+P:303F:CmdControl
+P:304F:ReadSoundByte
+P:3074:NotePeriods:C to B, octave 0
+P:308C:SoundTablePtr
+P:308E:SoundTable
+P:30AE:SndExtraLife
+P:30C3:SndFruit
+P:30EE:SndSiren1
+P:3119:SndSiren2
+P:313C:SndSiren3
+P:315B:SndFright
+P:3170:SndGhostEaten
+P:3193:SndIntermission1
+P:3206:SndIntermission2
+P:32A9:SndEyes
+P:32C8:SndDeath
+P:3357:SndStart1
+P:33A0:SndStart2
+P:33CB:SndDot1
+P:33DC:SndDot2
+P:33ED:SndPause
+P:3426:FreeSpace
+P:3FF8:MazeDataPtr
+R:0:tmp0:scratch, often a pointer
+R:2:tmp2:scratch, often a pointer
+R:4:tmp4:scratch; in the ghost loops the bit of the current ghost (1, 2, 4, 8)
+R:5:tmp5:scratch
+R:6:tmp6:scratch
+R:7:tmp7:scratch
+R:8:tmp8:scratch
+R:A:openTile:GetOpenDirs: extra passable tile; fruit row: attribute bytes
+R:B:openClass:GetOpenDirs: extra passable group of 8 tiles; later a loop counter
+R:C:openDirs:GetOpenDirs: directions the ghost can take, $FF = none
+R:10:jumpPtr:target of the JMP (jumpPtr) dispatchers
+R:12:addrLo:AddrAdd / AddrSub: name table address
+R:13:addrHi
+R:14:deltaLo:AddrAdd / AddrSub: distance
+R:15:deltaHi
+R:1A:pacX:position in pixels; the title and the intermissions keep speeds in $1A-$2D (see MoveObjects)
+R:1B:pacXLo:fraction, 1/256 pixel
+R:1C:pacY
+R:1D:pacYLo
+R:1E:blinkyX:red ghost
+R:1F:blinkyXLo
+R:20:blinkyY
+R:21:blinkyYLo
+R:22:pinkyX:pink ghost
+R:23:pinkyXLo
+R:24:pinkyY
+R:25:pinkyYLo
+R:26:inkyX:blue ghost
+R:27:inkyXLo
+R:28:inkyY
+R:29:inkyYLo
+R:2A:clydeX:orange ghost
+R:2B:clydeXLo
+R:2C:clydeY
+R:2D:clydeYLo
+R:2E:fruitX:0 = not shown
+R:2F:fruitXLo
+R:30:fruitY
+R:31:fruitYLo
+R:32:pacSprite:metasprite number
+R:33:ghostSprite:metasprite numbers of the ghosts
+R:37:fruitSprite:fruit or its points
+R:38:pacAttr:sprite palette and priority
+R:39:ghostAttr
+R:3D:fruitAttr
+R:3F:gameMode:MODE_* in the game loop, TITLE_* in the title loop (even: index of a word table)
+R:40:waitNmi:set to 1, NMI clears it
+R:41:scrollX
+R:42:scrollY
+R:43:ppuCtrl:copy of PPUCTRL
+R:45:oamPage:page of oamBuffer for OAMDMA
+R:46:currentPlayer:0 = player 1, 1 = player 2
+R:47:twoPlayers:1 = two player game
+R:48:demoMode:$FF = title and demo game, 0 = real game
+R:49:startHeld:last state of Start, to detect a new press
+R:4A:pauseCount:presses of Start; odd = paused
+R:4B:frameCounter:incremented by NMI
+R:4C:delayTimer:the game loop does nothing until it is 0
+R:4D:pad1:buttons held
+R:4E:pad2
+R:4F:padPlayer:pad of the current player
+R:50:wantedDir:direction asked for with the pad; title menu: last state of Select
+R:51:pacDir:direction Pac-Man moves in; title menu: last state of Start
+R:52:bootSignature:copy of BootSignatureText: a reset keeps the hi-score
+R:61:hiScore:decimal digits, lowest first, without the last 0
+R:67:lives:block of the current player, 16 bytes
+R:68:level:0 = first level; stays at 22
+R:69:levelResumed:1 = same level after a lost life (dots are kept)
+R:6A:dotsLeft:dots and power pellets
+R:6B:extraLifeGiven:at 10000 points, once
+R:6C:powerPellets:tile of each power pellet: 1 / 2 blinking, 7 eaten
+R:70:score:decimal digits, lowest first, without the last 0
+R:77:otherLives:block of the other player, 16 bytes
+R:78:otherLevel
+R:80:otherScore
+R:87:modeStep:step inside a mode; while playing: bit mask of the ghosts that chase (0 = scatter to the corners)
+R:88:frightMask:bit mask of the blue ghosts; in other modes a step or a timer
+R:89:frightTimer:seconds left, negative = off; attract mode: ghosts eaten; intermission 2: timer
+R:8A:frightFrames:frames of the current second; attract mode: pause after a ghost was eaten
+R:8B:fruitEaten:not 0 while the points of the fruit are shown
+R:8C:frightTime:seconds the ghosts stay blue in this level (0 = half a second)
+R:8D:elroyDots:dots left when Blinky speeds up, two steps
+R:8F:releaseDots:[0] ghosts outside at the start, + 1; [1]-[3] eaten dots that release the next ghosts
+R:93:fruitType:FRUIT_*
+R:96:releaseTime:a ghost is released when no dot was eaten for this time (units of 96 frames)
+R:97:phaseTimes:seconds of scatter, chase, scatter...; $FF = until the end
+R:9F:pacFrightSpeed:speeds are in 1/256 pixel per frame, low byte first. Ghosts blue, no dot
+R:A1:pacFrightDotSpeed:ghosts blue, on a dot
+R:A3:pacFrightPowerSpeed:ghosts blue, on a power pellet
+R:A5:pacSpeed:no dot
+R:A7:pacDotSpeed:on a dot
+R:A9:pacPowerSpeed:on a power pellet
+R:AB:elroySpeed:Blinky with few dots left, two steps
+R:AF:ghostSpeed
+R:B1:ghostFrightSpeed
+R:B3:ghostTunnelSpeed
+R:B5:pacStep:speed of Pac-Man in this frame
+R:B7:animCounter:mouth of Pac-Man
+R:B8:ghostState:GHOST_*; the variables of a ghost are 2 bytes apart, X = 0, 2, 4, 6
+R:B9:ghostDir:DIR_*
+R:BA:pinkyState
+R:BB:pinkyDir
+R:BC:inkyState
+R:BD:inkyDir
+R:BE:clydeState
+R:BF:clydeDir
+R:C0:fruitState:always GHOST_ROAM: lets CheckCollisions test the fruit as a fifth ghost
+R:C2:ghostStep:speed of the ghost in this frame
+R:C3:ghostStepHi
+R:C4:pinkyStep
+R:C6:inkyStep
+R:C8:clydeStep
+R:CA:blinkySpeed:ghostSpeed or elroySpeed
+R:CC:pixelsToMove:whole pixels left in this frame, + 1
+R:CD:targetX:where the ghost wants to go
+R:CE:targetY
+R:CF:phaseTimer:seconds left of the scatter or chase phase, $FF = forever
+R:D0:phaseIndex:odd = chase
+R:D1:phaseFrames
+R:D2:elroyMask:1 = Blinky also chases during scatter
+R:D3:nextReleaseDots:eaten dots that release the next ghost, 0 = none
+R:D4:elroyStep:0-2: speed-ups of Blinky so far
+R:D5:releaseTimer
+R:D6:releaseFrames
+R:D7:fruitTimer:seconds the fruit stays
+R:D8:fruitFrames
+R:D9:ghostsEaten:with this power pellet
+R:DA:eatenTimer:pause while the points of a ghost are shown
+R:DB:deathTimer
+R:DC:scoreAdd:digits to add to score: tens, hundreds, thousands...
+R:E3:demoTimer:frames until the next entry of DemoMoves
+R:E4:demoIndex
+R:F0:sndReqPtr:= sndRequest
+R:F2:sndTrackPtr:= sndTracks
+R:F4:sndTablePtr:= SoundTable
+R:F6:apuPtr:APU register to write
+R:F8:channelUsed:a sound with a lower number already plays on this channel
+R:FC:sndIndex:number of the sound, 0-15
+R:FD:sndOffset:sndIndex * 8
+R:FE:sndTmp:scratch: pointer, note period
+R:200:tileQuery:21 name table addresses that NMI reads: the tile of Pac-Man, then 4 neighbours of each actor
+R:22A:tileUnderPac:result of tileQuery
+R:22B:pacNeighbors:tiles above, left, below, right of Pac-Man
+R:22F:ghostNeighbors:the same for each ghost
+R:23F:scoreText:tiles for NMI, $FF = nothing to draw
+R:245:hiScoreText
+R:24B:vramQueue:for NMI: address hi, lo, tiles, $00, address..., $FF
+R:26B:scoreTextAddr:name table address, hi first
+R:26D:playerTextAddr:blinking 1UP / 2UP
+R:26F:playerText
+R:272:hiScoreTextAddr
+R:274:objPos:positions of the 6 objects to draw: Pac-Man, 4 ghosts, fruit
+R:28C:objSprite:metasprite numbers
+R:292:objAttr
+R:600:sndRequest:not 0: play sound n (SND_*)
+R:620:sndTracks:16 sounds, 8 bytes each (Track)
+R:700:oamBuffer
+R:760:oamText:sprites of the READY / GAME OVER texts and of the ghosts in the attract mode

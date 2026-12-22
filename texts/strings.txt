@@ -1,0 +1,56 @@
+; Pac-Man texts. Edit, then: python tools/text_tool.py import, assemble.bat (or: make texts)
+;
+; The fonts have different characters ("·" is the small dot):
+;   normal  A-Z 0-9 space - / . · " ©
+;   panel   1 2 P U H I - S C O R E space           (white, side panel and title)
+;   blue    K I M A G U R E " O S · space
+;   white   P L A Y E R O N T W G M V space         (sprites)
+;   red     G A M E O V R Y D ! space               (sprites)
+; {DOT} {PELLET} = pictures, {$41} = any tile by number: background tiles (left half of gfx/sheet_00.png), sprite tiles for the
+; sprite fonts (right half). Not $00 and $FF.
+; New letters: draw the tile and name it before the texts, e.g.   char normal Ж = $80
+; "at column,row" is the place of the first character on the title screens (32 columns, 30 rows); texts made of sprites: pixels.
+; "at center,row" computes the column. Texts without "at" have a fixed place.
+; "max" is the room for the text. Colours belong to areas of the screen and do not move with a text.
+; Sprites: the console shows at most 8 of them on a line; shorter texts are filled with empty sprites.
+; Not here because they are pictures: the logos PAC-MAN and namcot, the points of the ghosts and fruit.
+
+font panel
+TxtTitleTop        = "1UP    HI-SCORE   2UP"                   ; max 22: title, above the scores
+
+font normal
+Txt1Player         = "1 PLAYER"                                ; max 18: title menu
+Txt2Players        = "2 PLAYERS"                               ; max 18: title menu
+TxtCopyright       = "© 1980 1984 NAMCO LTD." at 5,24          ; max 30: title
+TxtAllRights       = "ALL RIGHTS RESERVED" at 7,26             ; max 30: title
+TxtNameHeader      = "CHARACTER /  NICKNAME" at 6,7            ; max 24: attract mode
+TxtRedCharacter    = "OIKAKE·····" at 8,10                     ; max 11: attract mode
+TxtRedNickname     = ""AKABEI"" at 19,10                       ; max 11: attract mode
+TxtPinkCharacter   = "MACHIBUSE··" at 8,13                     ; max 11: attract mode
+TxtPinkNickname    = ""PINKY"" at 19,13                        ; max 11: attract mode
+
+font blue
+TxtBlueCharacter   = "KIMAGURE···" at 8,16                     ; max 11: attract mode
+TxtBlueNickname    = ""AOSUKE"" at 19,16                       ; max 11: attract mode
+
+font normal
+TxtOrangeCharacter = "OTOBOKE····" at 8,19                     ; max 11: attract mode
+TxtOrangeNickname  = ""GUZUTA"" at 19,19                       ; max 11: attract mode
+TxtDotPoints       = "{DOT} 10 PTS"                            ; max 8: attract mode; removed before the chase
+TxtPelletPoints    = "{PELLET} 50 PTS"                         ; max 8: attract mode; removed before the chase
+TxtPause           = "PAUSE"                                   ; max 8: side panel
+
+font panel
+TxtHiScore         = "HI-SCORE"                                ; max 10: side panel
+Txt1Up             = "1UP"                                     ; max 3: side panel, blinking
+Txt2Up             = "2UP"                                     ; max 3: side panel, blinking
+
+font red
+TxtReady           = "READY!" at 68,136                        ; max 6: sprites
+
+font white
+TxtPlayer          = "PLAYER" at 68,96                         ; max 6: sprites; before a game and after its end
+TxtOne             = "ONE" at 80,112                           ; max 3: sprites; TWO is at the same place
+TxtTwo             = "TWO"                                     ; max 3: sprites
+TxtGame            = "GAME" at 56,136                          ; max 4: sprites
+TxtOver            = "OVER" at 96,136                          ; max 4: sprites

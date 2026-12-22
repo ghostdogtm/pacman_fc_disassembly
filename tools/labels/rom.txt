@@ -1,0 +1,478 @@
+; ROM labels and directives for tools/disasm.py (CPU addresses $C000-$FFFF). Formats: see README.md ("Label files")
+ramnote 0100-01FF stack
+
+; ============================ modules ============================
+module C000 boot ; copyright text, reset, NMI
+module C168 title ; title screen and menu
+module C458 attract ; attract mode: names of the ghosts, chase
+module C98A game ; game loop and its modes: ready, play, pause, death, level clear, game over
+module CE35 level ; preparation of a level, side panel, palettes
+module D0EF timers ; blue ghosts, scatter / chase phases, release of ghosts, fruit
+module D20F collision ; Pac-Man against ghosts and fruit
+module D2FB pacman ; control and movement of Pac-Man, demo script
+module D4C2 ghosts ; ghost movement and AI, background sounds
+module D8F9 sprites ; animation, metasprites
+module DDC9 vram ; power pellet blinking, name table updates in NMI
+module DEDF score ; eating dots, score, extra life
+module E154 maze ; map tile queries, drawing of the maze, screen clearing
+module E379 hud ; scores, lives and fruit row
+module E655 intermission ; the three intermissions
+module EB42 levels ; difficulty tables
+module EC78 mazedata ; the maze
+module EE18 sound ; sound engine
+module F074 music ; sound data
+
+; ============================ boot ============================
+text C000-C032
+C000 CopyrightText
+C033 Reset
+C077 CheckSignature
+C086 ColdBoot
+C0A0 WarmBoot
+C0EB BootSignatureText ; programmer credit, then $AA $55
+text C0EB-C0F9
+C0FA Nmi
+C167 Irq
+
+; ============================ title ============================
+C168 TitleInit
+C1DE TitleLoop ; once per frame
+C1F5 TitleModes
+C1FB TitleScroll ; the title moves in from below; Start or Select skips it
+C21F DrawTitle ; logo and texts
+C284 LoadTitleAttributes
+noimm C21F C223 C9C1 C9CD E2C1 E2C5 E314 E318 E7A6 E7AA E7EE E7F8 E898 E89C
+table C29F-C328 23 the PAC-MAN logo
+C29F LogoTiles
+C329 TitleTexts ; 6 strings: name table address, tiles, $FF
+include C329-C394 text/title.inc
+C395 TitlePalette
+table C395-C3A4 4
+C3A5 TitleAttributes ; from $23C8
+table C3A5-C3BC 8
+C3BD TitleMenu ; Select moves the cursor, Start begins the game; attract mode after 512 frames
+C44D MenuCursorQueue ; vramQueue: cursor at 1 PLAYER
+dbyt C44D-C44E
+dbyt C451-C452
+table C455-C457 1
+C455 MenuCursorTiles ; cursor for the first line, blank, cursor for the second one
+data C455-C457
+
+; ============================ attract ============================
+C458 AttractMode
+C474 AttractSteps
+C48C AttractInit
+C4B9 AttractNextText ; a new line every 48 frames
+C4CF AttractWait
+code C4E5-C4EB
+note C4E5 ; Unused: starts a two player game
+C4E5 UnusedStartTwoPlayers
+C4EC AttractShowText ; line modeStep/2 to vramQueue, a ghost picture with every second line
+C51E ClearAttractScreen
+C54E LoadAttractPalette
+C5B3 AttractPalette
+table C5B3-C5D2 4
+words C5D3-C5E6
+C5D3 AttractTexts
+C5E7 AttractText0 ; CHARACTER / NICKNAME
+include C5E7-C687 text/attract.inc
+C5FF AttractText1 ; $00 after the $FF: with a ghost picture
+C60E AttractText2
+C619 AttractText3
+C628 AttractText4
+C632 AttractText5
+C641 AttractText6
+C64C AttractText7
+C65B AttractText8
+C666 AttractText9 ; points of the dots and the logo
+C688 AttractGhosts ; 4 sprites (Y, tile, attribute, X) for each ghost
+table C688-C6C7 4
+C6C8 AttractChase
+C6D7 ChaseSteps
+C6DD ChaseInit
+C728 ChaseLeft ; the ghosts follow Pac-Man to the power pellet
+C78D ChaseRight ; Pac-Man eats the blue ghosts; the demo game starts after the fourth
+C7DE ChaseAddGhost
+C812 ChaseMove
+C821 ChaseCheckEaten
+C864 RotateGhosts ; ghost 1 becomes the last one: the sprites flicker when more than 8 are on a line
+C8EE BlinkChasePellet
+C90E AttractPointsQueue ; vramQueue: removes the points of the dots
+dbyt C90E-C90F
+dbyt C919-C91A
+C924 ChasePointSprites
+C928 ChasePelletQueue ; vramQueue: pellet off, pellet on
+dbyt C928-C929
+dbyt C92C-C92D
+C92C ChasePelletQueue1
+C930 ChaseAnimate
+C976 ChaseFrames ; Pac-Man 8 frames, ghosts 2 frames; left, then right
+C980 ChaseFramesRight
+table C976-C989 10
+
+; ============================ game ============================
+C98A StartGame ; new game, or the demo when demoMode is not 0
+C9DD GameLoop ; once per frame
+CA0D GameModes
+CA1F ModePlay
+CA91 PauseText ; PAUSE, then blanks
+include CA91-CA9C text/pause.inc
+CA97 PauseTextOff
+CA9D ModeReady ; shows PLAYER ONE / READY!, places the actors, waits for the music
+CBD2 ReadyTiles
+include CBD2-CBFE text/ready.inc
+table CBF6-CBFB 2
+CBE4 ReadyAttrs
+CBF6 ReadyTextPos ; X, Y of each text
+CBFC ReadyTextLengths
+CBFF UnusedTextTiles ; not used
+data CBFF-CC06
+CC07 LifeIconAddrs ; name table addresses of the icons of the remaining lives
+dbyt CC07-CC0E
+CC0F ModeGhostEaten ; 40 frames: only the eyes of other ghosts move
+CC3C ModeDeath
+CC94 ContinueGame ; next life, player change or back to the title
+CCBF BackToTitle
+CCCA SwapPlayers
+CCE3 ContinueSame
+CCE6 ModeLevelClear ; the maze flashes, then an intermission or the next level
+CD59 MazeFlashQueue ; vramQueue strings stored backwards: colour of the maze
+table CD59-CD60 4
+code CD61-CE00
+CD61 ModeGameOver ; shows GAME OVER and, for two players, PLAYER ONE / TWO
+CE01 GameOverTiles
+include CE01-CE34 text/gameover.inc
+CE15 GameOverAttrs
+CE29 GameOverTextPos ; X, Y of each text
+table CE29-CE30 2
+CE31 GameOverTextLengths
+
+; ============================ level ============================
+CE35 ModeLevelInit
+CFFA ClearSidePanel
+D042 InitialSprites ; metasprites, then attributes of the 6 objects
+table D042-D04D 6
+D04E ScoreAddrs1 ; copied to scoreTextAddr: player 1
+dbyt D04E-D051
+include D052-D054 text/blink1.inc
+dbyt D055-D056
+D057 ScoreAddrs2 ; player 2
+dbyt D057-D05A
+include D05B-D05D text/blink2.inc
+dbyt D05E-D05F
+D060 GamePalette
+table D060-D07F 4
+D080 LoadMazeAttributes ; both name tables
+D0AF MazeAttributes
+table D0AF-D0EE 8
+
+; ============================ timers ============================
+D0EF UpdateTimers
+D1EB ReleaseGhost ; the next ghost in the house starts to leave
+data D1FD-D204
+D1FD UnusedFruitSprites ; not used, same as FruitSprites
+D205 FrightBlueQueue ; vramQueue strings: colour of the blue ghosts
+data D205-D205
+dbyt D206-D207
+D20A FrightWhiteQueue
+data D20A-D20A
+dbyt D20B-D20C
+
+; ============================ collision ============================
+D20F CheckCollisions ; distance X + Y below 5 pixels
+D2D7 GhostPointSprites ; 200, 400, 800, 1600
+D2DB FruitPointSprites ; by fruitType
+D2E3 GhostThousands
+D2E7 GhostHundreds
+D2EB FruitHundreds
+D2F3 FruitThousands
+data D2D7-D2FA
+
+; ============================ pacman ============================
+D2FB UpdatePacman
+D311 SetWantedDir
+D33D KeepDirection
+D341 SetPacSpeed ; slower on dots
+D379 PacAccumulate ; by pacDir: adds the speed to the fraction, gives the whole pixels
+D381 PacSpeedUp
+D385 PacSpeedLeft
+D387 PacSpeedNegative
+D39C PacSpeedRight
+D3A0 PacSpeedDown
+D3A2 PacSpeedPositive
+D3AF PacMovePixel ; repeated pixelsToMove times
+D3C5 PacMoves
+D3CD PacMoveRight
+D3D7 PacMoveDown
+D3DD PacMovePositive
+D3FB PacMoveLeft
+D405 PacMoveUp
+D40D PacMoveNegative
+D42C PacAfterMove ; tunnel, corners
+D46D PadDirections ; bits 7-4 of the pad: right, left, down, up
+D471 DemoInput
+D48A DemoMoves ; frames, direction
+table D48A-D4C1 2
+
+; ============================ ghosts ============================
+D4C2 UpdateGhosts
+D4F2 UpdateGhost ; X = ghost * 2, tmp4 = its bit, tmp0 = its ghostNeighbors, tmp2 = its position
+D501 GhostHandlers
+D50B GhostEaten ; does nothing
+D50C GhostWalk
+D520 GhostAccumulate
+D528 GhostSpeedDown
+D52C GhostSpeedRight
+D52E GhostSpeedPositive
+D53E GhostSpeedUp
+D542 GhostSpeedLeft
+D544 GhostSpeedNegative
+D556 GhostMovePixel
+D56C GhostMoves
+D574 GhostMoveUp
+D57A GhostMoveDown
+D57E GhostMoveY
+D582 GhostMoveRight
+D588 GhostMoveLeft
+D58C GhostMoveX
+D58E GhostAfterMove ; tunnel, then at a tile corner the choice of the direction
+D632 ScatterTargets ; X, Y: the corner of each ghost
+table D632-D639 2
+D63A GhostChase
+D649 ChaseTargets
+D651 ClydeTarget ; near Pac-Man (32 pixels in X and Y) a random direction, else like Blinky
+D675 RandomDirection ; also for blue ghosts
+D6A6 BlinkyTarget ; Pac-Man
+D6B0 PinkyTarget ; 24 pixels ahead of Pac-Man
+D6C7 AheadOffsets ; X, Y by pacDir
+table D6C7-D6CE 2
+D6CF InkyTarget ; Pac-Man + (Pac-Man - Blinky)
+D6E3 ChooseDirection ; towards targetX, targetY: the longer axis first; never back
+D78C SetGhostSpeed ; tunnel, blue, normal, eyes (2 pixels per frame)
+D7DC DirectionChoices ; first and second choice; bit 2 = target is left, bit 1 = above, bit 0 = Y distance larger
+table D7DC-D7EB 2
+D7EC PassableTiles ; openTile, openClass: roaming ghost, eyes (door and one-way tiles)
+table D7EC-D7EF 2
+D7F0 GhostLeaveHouse ; to the middle, then up through the door
+D840 GhostInHouse ; up and down
+D857 HouseMoves
+D85B HouseMoveUp
+D85D HouseMoveDown
+D87F UpdateEyes ; during the pause after a ghost was eaten
+D8AF UpdateEyesGhost
+words D8BE-D8C7
+D8BE EyesHandlers
+code D8C8-D8C8
+D8C8 EyesNothing
+D8C9 PlayBackgroundSound ; eyes, blue ghosts or the siren (faster with fewer dots)
+
+; ============================ sprites ============================
+D8F9 AnimatePacman
+D931 PacMouthFrames
+D937 AnimateGhosts
+D955 AnimateNothing
+D956 AnimateGhost
+D965 GhostAnimations
+D96F GhostLookFrame
+D97E AddWalkFrame
+D983 SetGhostSprite
+D98C GhostBodyFrame
+D998 GhostEyesFrame
+D9AB DrawActors ; copies positions and sprites; a ghost over Pac-Man changes places with him to be in front
+DA5C DrawObjects ; objPos, objSprite, objAttr -> oamBuffer, 4 sprites each
+DB59 MetaTiles ; tiles of metasprites $00-$3F: upper left, upper right, lower left, lower right
+table DB59-DC58 4
+DC59 MetaTiles40 ; metasprites $40-$4C
+table DC59-DC8C 4
+DC8D MetaAttrs ; flip bits of metasprites $00-$3F
+data DC8D-DD8C
+table DC8D-DD8C 4
+DD8D MetaAttrs40
+data DD8D-DDC0
+table DD8D-DDC0 4
+DDC1 MetaOffsets ; Y, X of the 4 sprites
+table DDC1-DDC8 2
+
+; ============================ vram ============================
+DDC9 BlinkPowerPellets
+DDE9 UpdateVram ; called by NMI: score texts, power pellets, vramQueue
+DECF PowerPelletAddrs ; upper right, upper left, lower right, lower left; then for player 2
+dbyt DECF-DEDE
+
+; ============================ score ============================
+DEDF EatDot
+DFA6 DotEffects ; replacement tile, points / 10: dot on a one-way tile, dot, power pellet
+DFAA DotEffectPower
+table DFA6-DFAB 2
+code DFAC-DFBD
+note DFAC ; Unused, same as ReleaseGhost
+DFAC UnusedReleaseGhost
+DFBE FruitSprites
+data DFBE-DFC5
+DFC6 StartFright ; power pellet: blue ghosts turn round
+E003 ReverseGhosts
+E05B FrightStartQueue
+data E05B-E05B
+dbyt E05C-E05D
+E060 AddScore ; scoreAdd to score, extra life, hi-score
+E0E6 QueueLifeIcon
+E0FE QueueLifeTiles
+E110 CheckHiScore
+E13A LifeIconQueue ; vramQueue: address of the last icon + 2 * lives
+dbyt E13A-E13B
+dbyt E13F-E140
+data E13C-E13E
+data E141-E143
+code E144-E147
+E144 HighNibbleToTile ; unused entry: upper 4 bits
+E148 DigitToTile
+
+; ============================ maze ============================
+E154 QueryTiles ; fills tileQuery for the next NMI
+E1DD PixelToNameTable ; tmp2 = X, Y in pixels -> name table address (lo, hi)
+E21C ReadTiles ; called by NMI
+E240 AddrAdd
+E24E AddrSub
+E25C DrawMaze
+E2FC TunnelTiles ; right edge of the tunnel, from below
+data E2FC-E2FE
+E2FF ClearScreens
+
+; ============================ hud ============================
+E379 DrawScores ; right panel
+E393 DrawTitleScores ; one line at the top
+E3A5 DrawScoreLines
+E3B4 DrawNextScore
+E3EE DrawNumber ; tmp2 = digits, leading zeros blank
+E419 ScorePointers ; zero page addresses: panel of player 1, of player 2, title
+data E419-E42A
+table E419-E42A 6
+E41F ScorePointers2
+E425 ScorePointersTitle
+E42B GetOpenDirs ; openDirs = directions a ghost can go, without the way back
+E47C DrawPanelTexts ; HI-SCORE, 1UP, 2UP in both name tables
+E4B6 PanelTexts ; address, length, tiles
+include E4B6-E4CC text/panel.inc
+E4C7 PanelText2UP
+E4CD DrawLives
+E514 DrawIcon ; 2x2 tiles Y..Y+3 at tmp0
+E53B DrawFruitRow ; fruits of the last levels
+E619 LevelFruits ; fruit by level
+data E619-E62C
+E62D FruitAttrCells ; for each place of the row: attribute byte, 3 - position of its 2 bits
+table E62D-E63C 2
+E63D FruitPalettes ; background palette by fruit
+data E63D-E644
+E645 FruitColors ; colour of the fruit sprite by level
+data E645-E654
+
+; ============================ intermission ============================
+E655 ModeIntermissionInit
+E6C4 ClearNameTable
+E73B IntermissionPalette ; sprite palettes
+table E73B-E74A 4
+E74B ModeIntermission
+E75A IntermissionStep
+E769 Intermissions
+E76F Scene1 ; Blinky hunts Pac-Man, a giant Pac-Man hunts him back
+E77E Scene1Steps
+E786 Scene1Start
+E7AF Scene1Chase
+E7DA Scene1Return
+E846 Scene1End
+E853 Scene2 ; Blinky tears his coat on a nail
+E862 Scene2Steps
+E868 Scene2Start
+E891 Scene2Nail
+E8CB Scene2Look
+E8E6 Scene2LookDone
+E8FA Scene3 ; Blinky with the mended coat, then without it
+E909 Scene3Steps
+E911 Scene3Start
+E93A Scene3Chase
+E965 Scene3Return
+E996 Scene3End
+E9A0 EndIntermission
+E9A5 MoveObjects ; adds the speeds in $1A-$2D (hi, lo) to the positions of 5 objects; at the edge they disappear
+EA20 AnimateScene
+EA2F SceneAnimations
+EA35 AnimateScene1
+EA44 Scene1Animations
+EA4C AnimPacLeft
+EA5A PacLeftFrames
+EA62 AnimChaseLeft
+EA79 AnimBlueGhost
+EA90 AnimGiantPacman
+EAB5 GiantPacFrames ; offsets into GiantPacSprites
+EABD GiantPacSprites ; 4 metasprites each: mouth closed, half open, open
+table EABD-EAC8 4
+EAC9 AnimateScene2
+EAD8 Scene2Animations
+EADE AnimNail ; the coat stretches with the position of Blinky
+EAEA SetCoatSprite
+EAEE AnimNail2
+EAF9 AnimateScene3
+EB08 Scene3Animations
+EB10 AnimMendedGhost
+EB2B AnimNakedGhost
+
+; ============================ levels ============================
+EB42 LevelSettings ; for each level: speed set, blue time, elroyDots set, releaseDots set, fruit, releaseTime
+table EB42-EBCB 6
+numwords EBCC-EC39
+EBCC SpeedSets ; 5 sets of 11 speeds, copied to pacFrightSpeed ... ghostTunnelSpeed
+EC3A PhaseTimeSets ; 4 sets for speed sets 0-3; speed set 4 reads ElroyDotSets instead (see README)
+table EC3A-EC59 8
+EC5A ElroyDotSets
+table EC5A-EC67 2
+EC68 ReleaseDotSets ; the last one is used after a lost life
+EC74 ReleaseDotsAfterDeath
+table EC68-EC77 4
+
+; ============================ maze data ============================
+EC78 MazeData ; 27 rows of 22 tiles; bits 7-6 = repeats - 1, bits 5-0 = tile
+include EC78-EE17 maze/maze.inc
+
+; ============================ sound ============================
+EE18 SoundInit
+EE40 SoundStopAll
+EE5C SoundUpdate ; called by NMI
+EEBF SoundTrack ; loop over the 16 sounds
+EF2E SoundNext ; next byte of the sound: command, rest or note
+EF84 SoundNextTrack
+EF99 SoundCommand
+EFAA SoundCommands
+EFCA CmdEnd
+EFD7 CmdDuty
+EFEF CmdEnvelope
+F007 CmdVolume
+F01F CmdSweep
+F02F CmdLength
+F03F CmdControl
+F04F ReadSoundByte
+dbyt F074-F08B
+F074 NotePeriods ; C to B, octave 0
+words F08C-F0AD
+F08C SoundTablePtr
+F08E SoundTable
+data F0AE-F425
+F0AE SndExtraLife
+F0C3 SndFruit
+F0EE SndSiren1
+F119 SndSiren2
+F13C SndSiren3
+F15B SndFright
+F170 SndGhostEaten
+F193 SndIntermission1
+F206 SndIntermission2
+F2A9 SndEyes
+F2C8 SndDeath
+F357 SndStart1
+F3A0 SndStart2
+F3CB SndDot1
+F3DC SndDot2
+F3ED SndPause
+F426 FreeSpace
+words FFF8-FFF9
+fill F426-FFF7
+FFF8 MazeDataPtr

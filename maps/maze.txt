@@ -1,0 +1,39 @@
+; The maze of Pac-Man. Edit, then: python tools/maze_tool.py import, assemble.bat (or: make maze)
+;
+; .  dot                 O  power pellet (the four places are fixed in the program)
+; space  corridor        ,  _  dot / corridor that ghosts enter only from above (their eyes: from everywhere)
+; =  door of the house   #  nothing, inside of the walls    :  outside of the maze    a b c  ends of the tunnel
+; walls: ─ │ ┌ ┐ └ ┘ ├ ┤ ┬ ┴   ends of a wall: ╴ ╶ ╵ ╷   beside the door: ] [   at the tunnel: < >
+; +  a wall whose shape follows from the walls around it (use it when the line characters are hard to type)
+;
+; Fixed: the first column, the house, both ends of the tunnel, the power pellets. Ghosts do not turn back, so a dead
+; end must be open at its lower side: a ghost without another way goes down. All dots must be reachable; there may be 1-255 of them. The first fruit appears when 134 dots are left.
+; The script of the demo game was made for the original maze: in another one the demo Pac-Man takes other ways.
+
+:┌─────────┬─────────┐
+:│.........│.........│
+:│.┌─┐.┌─┐.│.┌─┐.┌─┐.│
+:│O│#│.│#│.│.│#│.│#│O│
+:│.└─┘.└─┘.╵.└─┘.└─┘.│
+:│...................│
+:│.┌─┐.╷.┌───┐.╷.┌─┐.│
+:│.└─┘.│.└─┬─┘.│.└─┘.│
+:│.....│...│...│.....│
+:└───┐.├─╴_╵_╶─┤.┌───┘
+:####│.│       │.│####
+:####│.│ ┌]=[┐ │.│####
+:<───┘.╵ │   │ ╵.└───>
+ac    .  │   │  .    b
+:<───┐.╷ └───┘ ╷.┌───>
+:####│.│       │.│####
+:####│.│ ┌───┐ │.│####
+:┌───┘.╵ └─┬─┘ ╵.└───┐
+:│.........│.........│
+:│.╶─┐.╶─╴,╵,╶─╴.┌─╴.│
+:│O..│..... .....│..O│
+:├─┐.│.╷.┌───┐.╷.│.┌─┤
+:├─┘.╵.│.└─┬─┘.│.╵.└─┤
+:│.....│...│...│.....│
+:│.╶───┴─╴.╵.╶─┴───╴.│
+:│...................│
+:└───────────────────┘

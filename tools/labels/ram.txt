@@ -1,0 +1,162 @@
+; ADDR NAME [SIZE] ; comment
+0000 tmp0 2 ; scratch, often a pointer
+0002 tmp2 2 ; scratch, often a pointer
+0004 tmp4 ; scratch; in the ghost loops the bit of the current ghost (1, 2, 4, 8)
+0005 tmp5 ; scratch
+0006 tmp6 ; scratch
+0007 tmp7 ; scratch
+0008 tmp8 ; scratch
+000A openTile ; GetOpenDirs: extra passable tile; fruit row: attribute bytes
+000B openClass ; GetOpenDirs: extra passable group of 8 tiles; later a loop counter
+000C openDirs 4 ; GetOpenDirs: directions the ghost can take, $FF = none
+0010 jumpPtr 2 ; target of the JMP (jumpPtr) dispatchers
+0012 addrLo ; AddrAdd / AddrSub: name table address
+0013 addrHi
+0014 deltaLo ; AddrAdd / AddrSub: distance
+0015 deltaHi
+001A pacX ; position in pixels; the title and the intermissions keep speeds in $1A-$2D (see MoveObjects)
+001B pacXLo ; fraction, 1/256 pixel
+001C pacY
+001D pacYLo
+001E blinkyX ; red ghost
+001F blinkyXLo
+0020 blinkyY
+0021 blinkyYLo
+0022 pinkyX ; pink ghost
+0023 pinkyXLo
+0024 pinkyY
+0025 pinkyYLo
+0026 inkyX ; blue ghost
+0027 inkyXLo
+0028 inkyY
+0029 inkyYLo
+002A clydeX ; orange ghost
+002B clydeXLo
+002C clydeY
+002D clydeYLo
+002E fruitX ; 0 = not shown
+002F fruitXLo
+0030 fruitY
+0031 fruitYLo
+0032 pacSprite ; metasprite number
+0033 ghostSprite 4 ; metasprite numbers of the ghosts
+0037 fruitSprite ; fruit or its points
+0038 pacAttr ; sprite palette and priority
+0039 ghostAttr 4
+003D fruitAttr
+003F gameMode ; MODE_* in the game loop, TITLE_* in the title loop (even: index of a word table)
+0040 waitNmi ; set to 1, NMI clears it
+0041 scrollX
+0042 scrollY
+0043 ppuCtrl ; copy of PPUCTRL
+0045 oamPage ; page of oamBuffer for OAMDMA
+0046 currentPlayer ; 0 = player 1, 1 = player 2
+0047 twoPlayers ; 1 = two player game
+0048 demoMode ; $FF = title and demo game, 0 = real game
+0049 startHeld ; last state of Start, to detect a new press
+004A pauseCount ; presses of Start; odd = paused
+004B frameCounter ; incremented by NMI
+004C delayTimer ; the game loop does nothing until it is 0
+004D pad1 ; buttons held
+004E pad2
+004F padPlayer ; pad of the current player
+0050 wantedDir ; direction asked for with the pad; title menu: last state of Select
+0051 pacDir ; direction Pac-Man moves in; title menu: last state of Start
+0052 bootSignature 15 ; copy of BootSignatureText: a reset keeps the hi-score
+0061 hiScore 6 ; decimal digits, lowest first, without the last 0
+; $67-$76 is swapped with $77-$86 when the players change
+0067 lives ; block of the current player, 16 bytes
+0068 level ; 0 = first level; stays at 22
+0069 levelResumed ; 1 = same level after a lost life (dots are kept)
+006A dotsLeft ; dots and power pellets
+006B extraLifeGiven ; at 10000 points, once
+006C powerPellets 4 ; tile of each power pellet: 1 / 2 blinking, 7 eaten
+0070 score 6 ; decimal digits, lowest first, without the last 0
+0077 otherLives ; block of the other player, 16 bytes
+0078 otherLevel
+0080 otherScore 6
+; $87-$EF is cleared for each level and after each lost life
+0087 modeStep ; step inside a mode; while playing: bit mask of the ghosts that chase (0 = scatter to the corners)
+0088 frightMask ; bit mask of the blue ghosts; in other modes a step or a timer
+0089 frightTimer ; seconds left, negative = off; attract mode: ghosts eaten; intermission 2: timer
+008A frightFrames ; frames of the current second; attract mode: pause after a ghost was eaten
+008B fruitEaten ; not 0 while the points of the fruit are shown
+008C frightTime ; seconds the ghosts stay blue in this level (0 = half a second)
+008D elroyDots 2 ; dots left when Blinky speeds up, two steps
+008F releaseDots 4 ; [0] ghosts outside at the start, + 1; [1]-[3] eaten dots that release the next ghosts
+0093 fruitType ; FRUIT_*
+0096 releaseTime ; a ghost is released when no dot was eaten for this time (units of 96 frames)
+0097 phaseTimes 8 ; seconds of scatter, chase, scatter...; $FF = until the end
+009F pacFrightSpeed 2 ; speeds are in 1/256 pixel per frame, low byte first. Ghosts blue, no dot
+00A1 pacFrightDotSpeed 2 ; ghosts blue, on a dot
+00A3 pacFrightPowerSpeed 2 ; ghosts blue, on a power pellet
+00A5 pacSpeed 2 ; no dot
+00A7 pacDotSpeed 2 ; on a dot
+00A9 pacPowerSpeed 2 ; on a power pellet
+00AB elroySpeed 4 ; Blinky with few dots left, two steps
+00AF ghostSpeed 2
+00B1 ghostFrightSpeed 2
+00B3 ghostTunnelSpeed 2
+00B5 pacStep 2 ; speed of Pac-Man in this frame
+00B7 animCounter ; mouth of Pac-Man
+00B8 ghostState ; GHOST_*; the variables of a ghost are 2 bytes apart, X = 0, 2, 4, 6
+00B9 ghostDir ; DIR_*
+00BA pinkyState
+00BB pinkyDir
+00BC inkyState
+00BD inkyDir
+00BE clydeState
+00BF clydeDir
+00C0 fruitState ; always GHOST_ROAM: lets CheckCollisions test the fruit as a fifth ghost
+00C2 ghostStep ; speed of the ghost in this frame
+00C3 ghostStepHi
+00C4 pinkyStep 2
+00C6 inkyStep 2
+00C8 clydeStep 2
+00CA blinkySpeed 2 ; ghostSpeed or elroySpeed
+00CC pixelsToMove ; whole pixels left in this frame, + 1
+00CD targetX ; where the ghost wants to go
+00CE targetY
+00CF phaseTimer ; seconds left of the scatter or chase phase, $FF = forever
+00D0 phaseIndex ; odd = chase
+00D1 phaseFrames
+00D2 elroyMask ; 1 = Blinky also chases during scatter
+00D3 nextReleaseDots ; eaten dots that release the next ghost, 0 = none
+00D4 elroyStep ; 0-2: speed-ups of Blinky so far
+00D5 releaseTimer
+00D6 releaseFrames
+00D7 fruitTimer ; seconds the fruit stays
+00D8 fruitFrames
+00D9 ghostsEaten ; with this power pellet
+00DA eatenTimer ; pause while the points of a ghost are shown
+00DB deathTimer
+00DC scoreAdd 6 ; digits to add to score: tens, hundreds, thousands...
+00E3 demoTimer ; frames until the next entry of DemoMoves
+00E4 demoIndex
+; sound engine
+00F0 sndReqPtr 2 ; = sndRequest
+00F2 sndTrackPtr 2 ; = sndTracks
+00F4 sndTablePtr 2 ; = SoundTable
+00F6 apuPtr 2 ; APU register to write
+00F8 channelUsed 4 ; a sound with a lower number already plays on this channel
+00FC sndIndex ; number of the sound, 0-15
+00FD sndOffset ; sndIndex * 8
+00FE sndTmp 2 ; scratch: pointer, note period
+0200 tileQuery 42 ; 21 name table addresses that NMI reads: the tile of Pac-Man, then 4 neighbours of each actor
+022A tileUnderPac ; result of tileQuery
+022B pacNeighbors 4 ; tiles above, left, below, right of Pac-Man
+022F ghostNeighbors 16 ; the same for each ghost
+023F scoreText 6 ; tiles for NMI, $FF = nothing to draw
+0245 hiScoreText 6
+024B vramQueue 32 ; for NMI: address hi, lo, tiles, $00, address..., $FF
+026B scoreTextAddr 2 ; name table address, hi first
+026D playerTextAddr 2 ; blinking 1UP / 2UP
+026F playerText 3
+0272 hiScoreTextAddr 2
+0274 objPos 24 ; positions of the 6 objects to draw: Pac-Man, 4 ghosts, fruit
+028C objSprite 6 ; metasprite numbers
+0292 objAttr 6
+0600 sndRequest 16 ; not 0: play sound n (SND_*)
+0620 sndTracks 128 ; 16 sounds, 8 bytes each (Track)
+0700 oamBuffer 96
+0760 oamText 160 ; sprites of the READY / GAME OVER texts and of the ghosts in the attract mode
